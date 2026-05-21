@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tutor & Exam Practice System — 10-Member SDD Project Plan</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: "default", securityLevel: "loose" });
+  </script>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --code-bg: #111827;
+      --code-text: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 22px 80px;
+    }
+
+    .document {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      padding: 42px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      margin: 0 0 24px;
+      color: #0f172a;
+    }
+
+    h2 {
+      margin-top: 42px;
+      padding-top: 8px;
+      font-size: 1.65rem;
+      border-top: 1px solid var(--border);
+      color: #111827;
+    }
+
+    h3 {
+      margin-top: 30px;
+      font-size: 1.25rem;
+      color: #1f2937;
+    }
+
+    h4 {
+      margin-top: 24px;
+      font-size: 1.05rem;
+      color: #374151;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    code {
+      background: var(--accent-soft);
+      color: #1d4ed8;
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+      font-size: 0.93em;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: 14px;
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid #1f2937;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    blockquote {
+      margin: 18px 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 10px;
+      color: #1e3a8a;
+    }
+
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f3f4f6;
+      text-align: left;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mermaid {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin: 22px 0;
+      overflow-x: auto;
+    }
+
+    .top-note {
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+      .document {
+        border: none;
+        box-shadow: none;
+        padding: 24px;
+      }
+      pre, .mermaid {
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .document {
+        padding: 24px;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="document">
+      <div class="top-note">
+        This is the full previous project plan updated for a 10-member team. Mermaid diagrams render in the browser using Mermaid.js.
+      </div>
+      <h1 id='ai-tutor-exam-practice-system-10-member-sdd-project-plan'>AI Tutor &amp; Exam Practice System — 10-Member SDD Project Plan</h1>
+
+<h2 id='1-project-goal'>1. Project Goal</h2>
+
+<p>Build an AI-based personalized learning platform for school students across boards such as CBSE, ICSE/CISCE, and IGCSE.</p>
+
+<p>The system should understand syllabus structure, generate practice papers, evaluate student answers, identify weak areas, and provide personalized remediation through notes, revision cards, extra practice questions, and doubt-solving support.</p>
+
+<p>For the course project, the team should build a strong, verifiable vertical slice first:</p>
+
+<blockquote><strong>CBSE → Class 10 → Mathematics → 2–3 chapters</strong></blockquote>
+
+<p>Suggested chapters:</p>
+<ul>
+<li>Quadratic Equations</li>
+<li>Trigonometry / Applications of Trigonometry</li>
+<li>Arithmetic Progressions</li>
+</ul>
+
+<p>The data model should remain extensible to other boards, grades, and subjects, but the MVP should be narrow enough to implement, test, demonstrate, and explain clearly.</p>
+
+<hr>
+
+<h2 id='2-professor-s-evaluation-lens'>2. Professor’s Evaluation Lens</h2>
+
+<p>The professor is checking whether students did vibe coding or whether they showed genuine effort, understanding, and controlled use of agentic coding.</p>
+
+<h3 id='a-target'>A+ Target</h3>
+
+<p>A strong submission should demonstrate:</p>
+
+<ol>
+<li>Clear technical understanding</li>
+<li>Visible own effort</li>
+<li>Advanced use of agentic coding</li>
+<li>Detailed <code>/export</code> logs</li>
+<li>Minimal and responsible token usage</li>
+</ol>
+
+<h3 id='required-process-evidence'>Required Process Evidence</h3>
+
+<pre><code class=' language-text'>Understand requirement
+→ write CLAUDE.md
+→ write PROJECT_SPEC.md
+→ write module SPEC.md files
+→ review specs before coding
+→ identify ambiguity
+→ fix specs
+→ plan before implementation
+→ approve phase
+→ implement one phase
+→ verify with tests/output
+→ review results
+→ move to next phase
+→ final acceptance check
+→ export session</code></pre>
+
+<p>A weak workflow is:</p>
+
+<pre><code class=' language-text'>Prompt Claude to build everything
+→ accept generated code
+→ submit final files</code></pre>
+
+<p>A strong workflow is:</p>
+
+<pre><code class=' language-text'>Requirement
+→ Spec
+→ Spec review
+→ Plan
+→ Human approval
+→ Phase-wise implementation
+→ Tests
+→ Evaluation
+→ Results
+→ Export</code></pre>
+
+<hr>
+
+<h2 id='3-recommended-mvp-scope'>3. Recommended MVP Scope</h2>
+
+<h3 id='implement-fully'>Implement Fully</h3>
+
+<ul>
+<li>CBSE Class 10 Mathematics</li>
+<li>2–3 chapters</li>
+<li>Syllabus hierarchy</li>
+<li>RAG retrieval over syllabus/study material</li>
+<li>Practice paper generation</li>
+<li>Objective answer checking</li>
+<li>Basic subjective rubric evaluation</li>
+<li>Weakness detection</li>
+<li>Personalized remediation</li>
+<li>Syllabus-grounded tutor chatbot</li>
+<li>Streamlit or simple web demo</li>
+</ul>
+
+<h3 id='keep-extensible-but-do-not-overclaim'>Keep Extensible But Do Not Overclaim</h3>
+
+<ul>
+<li>ICSE/CISCE</li>
+<li>IGCSE</li>
+<li>Multiple grades</li>
+<li>Multiple subjects</li>
+<li>Multilingual support</li>
+<li>Full video recommendation pipeline</li>
+</ul>
+
+<p>Safe wording:</p>
+
+<blockquote>The schema supports multiple boards, and the MVP demonstrates a complete end-to-end flow for CBSE Class 10 Mathematics.</blockquote>
+
+<hr>
+
+<h2 id='4-system-architecture'>4. System Architecture</h2>
+
+<p>The 10th member adds an explicit <strong>Trust &amp; Evaluation Dashboard</strong> and <strong>Evaluation Harness</strong>. This keeps the project aligned with the professor’s expectations because it makes grounding, hallucination control, test results, export completeness, token discipline, and Git history visible.</p>
+
+<div class='mermaid'>
+flowchart TD
+    A[Student UI&lt;br/&gt;Practice / Chat / Results] --&gt; B[Application Layer&lt;br/&gt;Streamlit or API]
+
+    B --&gt; C[Syllabus Service]
+    B --&gt; D[Practice Paper Generator]
+    B --&gt; E[Answer Evaluation Service]
+    B --&gt; F[Weakness Detection Service]
+    B --&gt; G[Remediation &amp; Tutor Chatbot]
+    B --&gt; W[Trust &amp; Evaluation Dashboard]
+
+    C --&gt; H[Syllabus Store&lt;br/&gt;Board → Grade → Subject → Chapter → Topic]
+    C --&gt; I[RAG Retriever]
+
+    I --&gt; J[Chunk Store]
+    I --&gt; K[Embedding Index / Vector Store]
+
+    D --&gt; L[Question Bank]
+    D --&gt; I
+    D --&gt; M[Question Tagger&lt;br/&gt;Topic / Difficulty / Marks / Skill]
+
+    E --&gt; N[Objective Checker]
+    E --&gt; O[Rubric Evaluator]
+    E --&gt; P[Math Step Scorer]
+
+    F --&gt; Q[Student Knowledge Profile]
+    F --&gt; R[Mastery Tracker]
+    F --&gt; S[Mistake Pattern Analyzer]
+
+    G --&gt; I
+    G --&gt; T[Guardrails&lt;br/&gt;Out-of-syllabus / Low-confidence]
+    G --&gt; U[Remediation Generator&lt;br/&gt;Notes / Cards / Extra Questions]
+
+    E --&gt; Q
+    D --&gt; Q
+    Q --&gt; G
+
+    X[Evaluation Harness] --&gt; C
+    X --&gt; D
+    X --&gt; E
+    X --&gt; F
+    X --&gt; G
+    X --&gt; I
+    X --&gt; W
+
+    Y[Agentic Evidence Layer&lt;br/&gt;Exports / Token Usage / Git History] --&gt; W
+    V[Tests &amp; Evaluation Scripts] --&gt; X
+</div>
+
+<h2 id='5-data-flow'>5. Data Flow</h2>
+
+<p>The data flow remains the same as the previous 9-member plan, but now the system also sends verification metadata to the Trust &amp; Evaluation Dashboard.</p>
+
+<div class='mermaid'>
+sequenceDiagram
+    participant Student
+    participant UI
+    participant RAG as RAG Retriever
+    participant Generator as Paper Generator
+    participant Evaluator as Answer Evaluator
+    participant Analytics as Weakness Detector
+    participant Tutor as Remediation/Tutor
+    participant Trust as Trust Dashboard
+
+    Student-&gt;&gt;UI: Select board, grade, subject, chapter
+    UI-&gt;&gt;RAG: Retrieve syllabus and study context
+    RAG--&gt;&gt;UI: Return grounded context with source IDs
+
+    UI-&gt;&gt;Generator: Generate practice paper
+    Generator-&gt;&gt;RAG: Fetch relevant context and similar questions
+    Generator--&gt;&gt;UI: Paper with questions, marks, difficulty, source_context_id
+
+    Student-&gt;&gt;UI: Submit answers
+    UI-&gt;&gt;Evaluator: Evaluate answers
+    Evaluator--&gt;&gt;UI: Scores, feedback, rubric reasons
+
+    UI-&gt;&gt;Analytics: Update student knowledge profile
+    Analytics--&gt;&gt;UI: Weak topics and mastery scores
+
+    UI-&gt;&gt;Tutor: Generate remediation
+    Tutor-&gt;&gt;RAG: Retrieve relevant notes/context
+    Tutor--&gt;&gt;UI: Notes, revision cards, extra practice, doubt answer
+
+    UI-&gt;&gt;Trust: Send retrieval, generation, evaluation and process metadata
+    Trust--&gt;&gt;UI: Grounding score, hallucination-risk flags, test-pass summary
+</div>
+
+<h2 id='6-team-distribution-for-10-members'>6. Team Distribution for 10 Members</h2>
+
+<div class='table-wrap'><table>
+<thead><tr><th>Member</th><th>Role</th><th>Primary Deliverables</th><th>Concepts Demonstrated</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Project Architect + SDD Lead</td><td><code>CLAUDE.md</code>, <code>PROJECT_SPEC.md</code>, <code>ARCHITECTURE.md</code>, <code>TEAM_WORKFLOW.md</code>, <code>FINAL_REPORT.md</code></td><td>System design, SDD governance, anti-vibe-coding workflow</td></tr>
+<tr><td>2</td><td>Curriculum / Syllabus Ingestion</td><td><code>cbse_class10_math.json</code>, <code>syllabus_loader.py</code>, <code>test_syllabus_loader.py</code>, <code>MODULE_SPEC_SYLLABUS.md</code></td><td>Knowledge representation, metadata schema</td></tr>
+<tr><td>3</td><td>RAG + Embedding Retrieval</td><td><code>chunker.py</code>, <code>embedder.py</code>, <code>retriever.py</code>, <code>test_retriever.py</code>, <code>MODULE_SPEC_RAG.md</code></td><td>Embeddings, vector search, grounding</td></tr>
+<tr><td>4</td><td>Practice Paper Generator</td><td><code>paper_generator.py</code>, <code>question_templates.py</code>, <code>sample_questions.json</code>, <code>test_paper_generator.py</code></td><td>Grounded question generation, difficulty/marks distribution</td></tr>
+<tr><td>5</td><td>Question Tagging + Difficulty Classifier</td><td><code>question_tagger.py</code>, <code>difficulty_rules.py</code>, <code>test_question_tagger.py</code></td><td>Text classification, embedding similarity, weak supervision</td></tr>
+<tr><td>6</td><td>Automatic Evaluation / Rubric Scoring</td><td><code>objective_checker.py</code>, <code>rubric_evaluator.py</code>, <code>math_step_scorer.py</code>, <code>test_evaluator.py</code></td><td>Rubric evaluation, semantic similarity, step-wise scoring</td></tr>
+<tr><td>7</td><td>Weakness Detection / Student Mastery</td><td><code>student_profile.py</code>, <code>mastery_tracker.py</code>, <code>weakness_detector.py</code>, <code>test_weakness_detector.py</code></td><td>Mastery learning, BKT-style tracking, analytics</td></tr>
+<tr><td>8</td><td>Remediation + Tutor Chatbot</td><td><code>tutor_chat.py</code>, <code>remediation.py</code>, <code>guardrails.py</code>, <code>test_tutor_guardrails.py</code></td><td>RAG-grounded generation, summarization, guardrails</td></tr>
+<tr><td>9</td><td>UI / Integration / Demo / QA</td><td><code>app.py</code>, <code>DEMO_SCRIPT.md</code>, <code>INTEGRATION_TESTS.md</code>, <code>test_end_to_end.py</code></td><td>End-to-end integration, demo workflow, QA</td></tr>
+<tr><td>10</td><td>Evaluation, Guardrails &amp; Evidence Dashboard</td><td><code>evaluation_harness/</code>, <code>evaluation_summary.md</code>, <code>git_history_summary.md</code>, <code>MODULE_SPEC_EVALUATION_HARNESS.md</code></td><td>Grounding metrics, hallucination checks, export/token/git audit</td></tr>
+</tbody></table></div>
+
+<h2 id='7-detailed-member-responsibilities'>7. Detailed Member Responsibilities</h2>
+
+<h3 id='member-1-project-architect-sdd-lead'>Member 1 — Project Architect + SDD Lead</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Own project-level structure.</li>
+<li>Ensure everyone follows the same SDD workflow.</li>
+<li>Maintain project-level <code>CLAUDE.md</code> and <code>PROJECT_SPEC.md</code>.</li>
+<li>Define Git workflow and final packaging.</li>
+<li>Ensure final report does not overclaim.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>CLAUDE.md</code></li>
+<li><code>PROJECT_SPEC.md</code></li>
+<li><code>ARCHITECTURE.md</code></li>
+<li><code>TEAM_WORKFLOW.md</code></li>
+<li><code>TOKEN_USAGE_TEMPLATE.md</code></li>
+<li><code>FINAL_REPORT.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>Project-level spec exists before coding.</li>
+<li>All module specs align with project spec.</li>
+<li>All team exports are collected.</li>
+<li>Final report has clear scope and limitations.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-2-curriculum-syllabus-ingestion'>Member 2 — Curriculum / Syllabus Ingestion</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Build the syllabus hierarchy:</li>
+</ul>
+<p><code>Board → Grade → Subject → Chapter → Topic → Learning Outcome</code></p>
+<ul>
+<li>Prepare source-tagged syllabus JSON.</li>
+<li>Validate schema.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>data/syllabus/cbse_class10_math.json</code></li>
+<li><code>src/ingestion/syllabus_loader.py</code></li>
+<li><code>tests/test_syllabus_loader.py</code></li>
+<li><code>specs/MODULE_SPEC_SYLLABUS.md</code></li>
+<li><code>exports/member2.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>At least 2–3 chapters represented.</li>
+<li>Each topic has board, grade, subject, chapter, topic, and learning outcome.</li>
+<li>Syllabus entries are source-tagged.</li>
+<li>Tests validate schema.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-3-rag-embedding-retrieval'>Member 3 — RAG + Embedding Retrieval</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Build chunking and retrieval pipeline.</li>
+<li>Return top-k chunks with metadata.</li>
+<li>Detect low-confidence/out-of-scope queries.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>src/rag/chunker.py</code></li>
+<li><code>src/rag/embedder.py</code></li>
+<li><code>src/rag/retriever.py</code></li>
+<li><code>tests/test_retriever.py</code></li>
+<li><code>specs/MODULE_SPEC_RAG.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>Query retrieves relevant syllabus/topic chunks.</li>
+<li>Retrieval returns source metadata.</li>
+<li>Out-of-syllabus query returns low-confidence/refusal flag.</li>
+<li>No generated answer is allowed without retrieved context.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-4-practice-paper-generator'>Member 4 — Practice Paper Generator</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Generate paper from syllabus + question bank + RAG context.</li>
+<li>Support marks, difficulty, topic, and question type constraints.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>src/generator/paper_generator.py</code></li>
+<li><code>src/generator/question_templates.py</code></li>
+<li><code>data/question_bank/sample_questions.json</code></li>
+<li><code>tests/test_paper_generator.py</code></li>
+<li><code>specs/MODULE_SPEC_PAPER_GENERATOR.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>Generates paper for selected chapter/topic.</li>
+<li>Supports MCQ, short answer, and long answer.</li>
+<li>Each question has topic, difficulty, marks, and <code>source_context_id</code>.</li>
+<li>Total marks match requested value.</li>
+<li>No out-of-syllabus questions.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-5-question-tagging-difficulty-classifier'>Member 5 — Question Tagging + Difficulty Classifier</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Tag questions by topic, difficulty, marks, and skill tested.</li>
+<li>Use rule-based + embedding baseline unless a real classifier is trained.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>src/tagging/question_tagger.py</code></li>
+<li><code>src/tagging/difficulty_rules.py</code></li>
+<li><code>tests/test_question_tagger.py</code></li>
+<li><code>specs/MODULE_SPEC_TAGGING.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>Tags question to chapter/topic.</li>
+<li>Assigns difficulty: easy / medium / hard.</li>
+<li>Assigns skill tested: recall / application / reasoning.</li>
+<li>Provides confidence score.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-6-automatic-evaluation-rubric-scoring'>Member 6 — Automatic Evaluation / Rubric Scoring</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Deterministically evaluate objective questions.</li>
+<li>Use rubric/context for subjective answer scoring.</li>
+<li>Provide feedback and confidence.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>src/evaluation/objective_checker.py</code></li>
+<li><code>src/evaluation/rubric_evaluator.py</code></li>
+<li><code>src/evaluation/math_step_scorer.py</code></li>
+<li><code>tests/test_evaluator.py</code></li>
+<li><code>specs/MODULE_SPEC_EVALUATION.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>MCQ answers checked deterministically.</li>
+<li>Subjective answer scored against rubric.</li>
+<li>Feedback includes missing concept or wrong step.</li>
+<li>Evaluation output includes score, reason, and confidence.</li>
+<li>No score generated without rubric/context.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-7-weakness-detection-student-mastery-model'>Member 7 — Weakness Detection / Student Mastery Model</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Maintain student knowledge profile.</li>
+<li>Track topic-wise accuracy, attempts, time, confidence.</li>
+<li>Compute mastery scores and weakest topics.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>src/analytics/student_profile.py</code></li>
+<li><code>src/analytics/mastery_tracker.py</code></li>
+<li><code>src/analytics/weakness_detector.py</code></li>
+<li><code>tests/test_weakness_detector.py</code></li>
+<li><code>specs/MODULE_SPEC_ANALYTICS.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>Tracks topic-wise accuracy.</li>
+<li>Tracks attempts and time taken.</li>
+<li>Computes mastery score per topic.</li>
+<li>Identifies weakest topics.</li>
+<li>Produces recommendation reason.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-8-remediation-tutor-chatbot'>Member 8 — Remediation + Tutor Chatbot</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Generate explanations, notes, revision cards, and doubt-solving responses.</li>
+<li>Use retrieved context and guardrails.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>src/tutor/tutor_chat.py</code></li>
+<li><code>src/tutor/remediation.py</code></li>
+<li><code>src/tutor/guardrails.py</code></li>
+<li><code>tests/test_tutor_guardrails.py</code></li>
+<li><code>specs/MODULE_SPEC_TUTOR.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>Explains answer at board/grade level.</li>
+<li>Uses retrieved syllabus/material context.</li>
+<li>Refuses or redirects out-of-syllabus queries.</li>
+<li>Generates short notes/revision cards/extra questions.</li>
+<li>Does not hallucinate unsupported facts.</li>
+</ul>
+
+<hr>
+
+<h3 id='member-9-ui-integration-demo-qa'>Member 9 — UI / Integration / Demo / QA</h3>
+
+<p>Responsibilities:</p>
+<ul>
+<li>Build Streamlit or simple API demo.</li>
+<li>Integrate modules into one end-to-end flow.</li>
+<li>Create demo script and screenshots.</li>
+</ul>
+
+<p>Deliverables:</p>
+<ul>
+<li><code>app.py</code> or <code>src/api/main.py</code></li>
+<li><code>DEMO_SCRIPT.md</code></li>
+<li><code>INTEGRATION_TESTS.md</code></li>
+<li><code>tests/test_end_to_end.py</code></li>
+<li><code>exports/member9.md</code></li>
+</ul>
+
+<p>Acceptance criteria:</p>
+<ul>
+<li>Demo runs locally.</li>
+<li>One complete student journey works.</li>
+<li>UI does not expose unsupported features.</li>
+<li>Final output is reproducible.</li>
+</ul>
+
+<hr>
+
+
+<hr>
+
+<h3 id='member-10-evaluation-guardrails-evidence-dashboard-lead'>Member 10 — Evaluation, Guardrails &amp; Evidence Dashboard Lead</h3>
+
+<h3 id='responsibility'>Responsibility</h3>
+
+<p>Own the evaluation and evidence layer that proves the system is grounded, tested, and built using disciplined agentic coding.</p>
+
+<p>This member should build a real project feature, not just write documentation.</p>
+
+<h3 id='feature-owned'>Feature Owned</h3>
+
+<pre><code class=' language-text'>Trust &amp; Evaluation Dashboard</code></pre>
+
+<p>The dashboard should show:</p>
+
+<ul>
+<li>RAG grounding status</li>
+<li>Source coverage</li>
+<li>Out-of-syllabus refusal count</li>
+<li>Question generation validity</li>
+<li>Evaluation consistency</li>
+<li>Test suite summary</li>
+<li>Per-member export availability</li>
+<li>Per-member token usage availability</li>
+<li>Git commit summary</li>
+</ul>
+
+<h3 id='deliverables'>Deliverables</h3>
+
+<ul>
+<li><code>src/evaluation_harness/grounding_eval.py</code></li>
+<li><code>src/evaluation_harness/generation_eval.py</code></li>
+<li><code>src/evaluation_harness/rubric_eval_check.py</code></li>
+<li><code>src/evaluation_harness/export_audit.py</code></li>
+<li><code>src/evaluation_harness/token_usage_collector.py</code></li>
+<li><code>src/evaluation_harness/git_history_summary.py</code></li>
+<li><code>tests/test_evaluation_harness.py</code></li>
+<li><code>specs/MODULE_SPEC_EVALUATION_HARNESS.md</code></li>
+<li><code>artifacts/evaluation_dashboard.json</code></li>
+<li><code>artifacts/evaluation_summary.md</code></li>
+<li><code>artifacts/git_history_summary.md</code></li>
+<li><code>exports/member10.md</code></li>
+<li><code>agent_usage/member10_agent_usage.md</code></li>
+</ul>
+
+<h3 id='concepts-demonstrated'>Concepts Demonstrated</h3>
+
+<ul>
+<li>Evaluation harness design</li>
+<li>Grounding checks</li>
+<li>Hallucination-risk detection</li>
+<li>Agentic process audit</li>
+<li>Token usage tracking</li>
+<li>Git history analysis</li>
+<li>Professor-facing evidence engineering</li>
+</ul>
+
+<h3 id='acceptance-criteria'>Acceptance Criteria</h3>
+
+<ul>
+<li>Detects whether generated questions have valid <code>source_context_id</code>.</li>
+<li>Detects whether tutor answers include source chunks.</li>
+<li>Flags out-of-syllabus queries correctly.</li>
+<li>Summarizes test pass/fail status.</li>
+<li>Summarizes whether each member has an export file.</li>
+<li>Summarizes whether each member has an agent usage file.</li>
+<li>Summarizes Git commits per member or branch.</li>
+<li>Produces <code>evaluation_summary.md</code> for the final report.</li>
+</ul>
+
+<h3 id='why-this-helps-the-team'>Why This Helps the Team</h3>
+
+<div class='table-wrap'><table>
+<thead><tr><th>Professor Criterion</th><th>Member 10 Contribution</th></tr></thead>
+<tbody>
+<tr><td>Clear understanding</td><td>Defines measurable evaluation criteria</td></tr>
+<tr><td>Own effort visible</td><td>Reviews outputs, exports, commits, and metrics</td></tr>
+<tr><td>Advanced agentic coding</td><td>Builds audit/evaluation harness</td></tr>
+<tr><td>Detailed <code>/export</code></td><td>Checks every member’s export exists</td></tr>
+<tr><td>Minimal token usage</td><td>Collects token usage or records unavailability honestly</td></tr>
+<tr><td>No vibe coding</td><td>Creates evidence that process was phased and verified</td></tr>
+</tbody></table></div>
+
+
+<h2 id='8-recommended-repository-structure'>8. Recommended Repository Structure</h2>
+
+<pre><code class=' language-text'>ai-tutor-sdd/
+├── CLAUDE.md
+├── PROJECT_SPEC.md
+├── README.md
+├── ARCHITECTURE.md
+├── FINAL_REPORT.md
+├── TEAM_WORKFLOW.md
+├── TOKEN_USAGE.md
+├── results.md
+├── requirements.txt
+├── app.py
+├── data/
+│   ├── syllabus/
+│   ├── question_bank/
+│   └── sample_answers/
+├── src/
+│   ├── ingestion/
+│   ├── rag/
+│   ├── generator/
+│   ├── tagging/
+│   ├── evaluation/
+│   ├── analytics/
+│   ├── tutor/
+│   ├── api/
+│   └── evaluation_harness/
+├── tests/
+├── specs/
+│   ├── MODULE_SPEC_SYLLABUS.md
+│   ├── MODULE_SPEC_RAG.md
+│   ├── MODULE_SPEC_GENERATOR.md
+│   ├── MODULE_SPEC_TAGGING.md
+│   ├── MODULE_SPEC_EVALUATION.md
+│   ├── MODULE_SPEC_ANALYTICS.md
+│   ├── MODULE_SPEC_TUTOR.md
+│   ├── MODULE_SPEC_UI.md
+│   └── MODULE_SPEC_EVALUATION_HARNESS.md
+├── exports/
+│   ├── joydas.md
+│   ├── member2.md
+│   ├── member3.md
+│   └── ...
+├── agent_usage/
+│   ├── joydas_agent_usage.md
+│   ├── member2_agent_usage.md
+│   └── ...
+└── artifacts/
+    ├── screenshots/
+    ├── demo_outputs/
+    ├── evaluation_dashboard.json
+    ├── evaluation_summary.md
+    └── git_history_summary.md</code></pre>
+
+<h2 id='9-git-workflow'>9. Git Workflow</h2>
+
+<p>Use one branch per member or feature:</p>
+
+<pre><code class=' language-text'>main
+feature/project-sdd-setup
+feature/syllabus-ingestion
+feature/rag-retrieval
+feature/paper-generator
+feature/question-tagging
+feature/answer-evaluation
+feature/weakness-detection
+feature/tutor-chat
+feature/ui-integration
+feature/evaluation-harness
+feature/final-report</code></pre>
+
+<h3 id='commit-style'>Commit Style</h3>
+
+<p>Each member should make meaningful commits:</p>
+
+<pre><code class=' language-text'>docs(spec): add module spec for RAG retrieval
+feat(rag): implement chunking and embedding index
+test(rag): add retrieval relevance tests
+fix(rag): handle out-of-syllabus queries
+docs(results): add retrieval evaluation summary</code></pre>
+
+<p>Member 10 example commits:</p>
+
+<pre><code class=' language-text'>docs(spec): add evaluation harness module spec
+feat(eval): add grounding evaluation checks
+feat(eval): add export and agent usage audit
+feat(eval): add git history summary generator
+test(eval): add evaluation harness tests
+docs(eval): add final evaluation summary</code></pre>
+
+<p>Avoid one giant commit per person.</p>
+
+<p>Recommended:</p>
+
+<pre><code class=' language-text'>5–8 meaningful commits per member</code></pre>
+
+<h2 id='10-shared-claude-code-workflow'>10. Shared Claude Code Workflow</h2>
+
+<p>Every member should follow:</p>
+
+<pre><code class=' language-text'>/init
+→ create/update CLAUDE.md if needed
+→ write module SPEC.md
+→ ask Claude to review SPEC.md
+→ fix ambiguities before code
+→ ask for implementation plan
+→ approve plan with corrections
+→ implement one phase
+→ verify with tests or command output
+→ manually inspect important files
+→ continue phase by phase
+→ run final acceptance checks
+→ create agent_usage.md
+→ /export</code></pre>
+
+<p>Required per-member artifacts:</p>
+<ul>
+<li>Module spec</li>
+<li>Code/documentation contribution</li>
+<li>Verification output</li>
+<li>Export log</li>
+<li>Agent usage summary</li>
+<li>Git commits</li>
+</ul>
+
+<hr>
+
+<h2 id='11-suggested-shared-claude-code-skills'>11. Suggested Shared Claude Code Skills</h2>
+
+<p>The team can create project-scoped skills to demonstrate advanced agent usage.</p>
+
+<h3 id='sdd-plan'><code>sdd-plan</code></h3>
+
+<p>Purpose:</p>
+
+<pre><code class=' language-text'>Read module SPEC.md and produce implementation plan.
+Do not code.</code></pre>
+
+<h3 id='sdd-verify'><code>sdd-verify</code></h3>
+
+<p>Purpose:</p>
+
+<pre><code class=' language-text'>Run module tests, check acceptance criteria, summarize pass/fail.</code></pre>
+
+<h3 id='git-checkpoint'><code>git-checkpoint</code></h3>
+
+<p>Purpose:</p>
+
+<pre><code class=' language-text'>Inspect diff, propose conventional commit, commit after approval.</code></pre>
+
+<h3 id='rag-grounding-check'><code>rag-grounding-check</code></h3>
+
+<p>Purpose:</p>
+
+<pre><code class=' language-text'>Check whether generated tutor answers cite retrieved context.
+Flag hallucination risk.</code></pre>
+
+<h3 id='token-summary'><code>token-summary</code></h3>
+
+<p>Purpose:</p>
+
+<pre><code class=' language-text'>Create agent_usage.md from session notes and /cost or /stats output.</code></pre>
+
+<p>These skills should be minimal, practical, and actually used.</p>
+
+<hr>
+
+<h2 id='12-anti-hallucination-strategy'>12. Anti-Hallucination Strategy</h2>
+
+<p>This should be a major project theme.</p>
+
+<p>System-level rules:</p>
+<ol>
+<li>No answer without retrieved context.</li>
+<li>Every generated question must carry <code>source_context_id</code>.</li>
+<li>Every evaluation must carry <code>rubric_id</code> or <code>marking_scheme_id</code>.</li>
+<li>Out-of-syllabus queries should return controlled refusal.</li>
+<li>Low-confidence retrieval should ask for clarification.</li>
+<li>Results must be computed by tests/scripts, not manually invented.</li>
+<li>Generated notes must cite syllabus or source chunks.</li>
+<li>Subjective answer scores must include reasoning and confidence.</li>
+</ol>
+
+<p>RAG answer format:</p>
+
+<pre><code class=' language-json'>{
+  &quot;answer&quot;: &quot;...&quot;,
+  &quot;board&quot;: &quot;CBSE&quot;,
+  &quot;grade&quot;: &quot;10&quot;,
+  &quot;subject&quot;: &quot;Mathematics&quot;,
+  &quot;chapter&quot;: &quot;Quadratic Equations&quot;,
+  &quot;sources_used&quot;: [&quot;chunk_12&quot;, &quot;chunk_19&quot;],
+  &quot;confidence&quot;: 0.84,
+  &quot;out_of_syllabus&quot;: false
+}</code></pre>
+
+<p>Out-of-syllabus response format:</p>
+
+<pre><code class=' language-json'>{
+  &quot;answer&quot;: &quot;This appears to be outside the selected syllabus scope. Please select the correct board, grade, subject, or chapter.&quot;,
+  &quot;sources_used&quot;: [],
+  &quot;confidence&quot;: 0.12,
+  &quot;out_of_syllabus&quot;: true
+}</code></pre>
+
+<hr>
+
+<h2 id='13-token-saving-strategy'>13. Token-Saving Strategy</h2>
+
+<p>Prompt rules:</p>
+<ol>
+<li>Do not paste large documents into prompts.</li>
+<li>Store requirements in SPEC files and reference the file.</li>
+<li>Ask for plan first, code later.</li>
+<li>Implement one file or phase at a time.</li>
+<li>Ask for short summaries only.</li>
+<li>Use tests and command outputs instead of long explanations.</li>
+<li>Use <code>/compact</code> before context gets too long.</li>
+<li>Run full evaluation only after lightweight checks pass.</li>
+<li>Avoid repeated re-explanation of completed phases.</li>
+</ol>
+
+<p>Each member should create:</p>
+
+<pre><code class=' language-text'>agent_usage/&lt;member&gt;_agent_usage.md</code></pre>
+
+<p>Include:</p>
+<ul>
+<li>Session name</li>
+<li>Model used</li>
+<li>Module owned</li>
+<li>Token/cost usage if available</li>
+<li>Approximate number of prompts if useful</li>
+<li>Token-saving practices used</li>
+<li>Hallucination-control practices used</li>
+<li>Commands run</li>
+</ul>
+
+<p>If exact token numbers are unavailable:</p>
+
+<pre><code class=' language-text'>Exact token count was not captured in export.</code></pre>
+
+<p>Do not fabricate token counts.</p>
+
+<hr>
+
+<h2 id='14-evaluation-metrics'>14. Evaluation Metrics</h2>
+
+<h3 id='rag-metrics'>RAG Metrics</h3>
+
+<ul>
+<li>Top-k retrieval accuracy on curated queries</li>
+<li>Number of grounded answers</li>
+<li>Number of out-of-syllabus refusals</li>
+<li>Percentage of answers with valid source chunks</li>
+<li>Source coverage percentage</li>
+</ul>
+
+<h3 id='paper-generator-metrics'>Paper Generator Metrics</h3>
+
+<ul>
+<li>Total marks match requested paper</li>
+<li>Topic coverage</li>
+<li>Question type distribution</li>
+<li>Percentage of questions with valid <code>source_context_id</code></li>
+<li>No out-of-syllabus questions</li>
+</ul>
+
+<h3 id='evaluator-metrics'>Evaluator Metrics</h3>
+
+<ul>
+<li>MCQ answer checking accuracy</li>
+<li>Rubric score consistency on sample answers</li>
+<li>Feedback completeness</li>
+<li>Score confidence availability</li>
+</ul>
+
+<h3 id='weakness-detection-metrics'>Weakness Detection Metrics</h3>
+
+<ul>
+<li>Correct weakest topic identified from simulated attempts</li>
+<li>Mastery score updates correctly</li>
+<li>Recommendation reason generated</li>
+</ul>
+
+<h3 id='tutor-chatbot-metrics'>Tutor Chatbot Metrics</h3>
+
+<ul>
+<li>Percentage of answers with retrieved context</li>
+<li>Out-of-syllabus queries refused</li>
+<li>Grade-level explanation check</li>
+<li>Source citation availability</li>
+</ul>
+
+<h3 id='agentic-process-metrics'>Agentic Process Metrics</h3>
+
+<ul>
+<li>Number of module specs completed</li>
+<li>Number of member exports available</li>
+<li>Number of agent usage files available</li>
+<li>Git commits per member/branch</li>
+<li>Test pass count</li>
+<li>Token usage captured or honestly marked unavailable</li>
+</ul>
+
+<h3 id='system-metrics'>System Metrics</h3>
+
+<ul>
+<li>End-to-end demo success</li>
+<li>Test suite pass count</li>
+<li>Number of modules integrated</li>
+<li>Reproducibility of demo output</li>
+</ul>
+
+<h2 id='15-recommended-demo-scenario'>15. Recommended Demo Scenario</h2>
+
+<p>Use one controlled demo flow:</p>
+
+<pre><code class=' language-text'>CBSE → Class 10 → Mathematics → Quadratic Equations</code></pre>
+
+<p>Demo steps:</p>
+<ol>
+<li>Student selects board, grade, subject, and chapter.</li>
+<li>System retrieves syllabus/topic chunks.</li>
+<li>System generates a 10-mark practice paper.</li>
+<li>Student submits answers.</li>
+<li>Objective answers are checked.</li>
+<li>Subjective answer is scored using rubric.</li>
+<li>Weak topic is detected.</li>
+<li>Remediation notes are generated.</li>
+<li>Student asks a doubt.</li>
+<li>Chatbot answers using retrieved syllabus/material only.</li>
+</ol>
+
+<p>This is enough to show the full system without overclaiming.</p>
+
+<hr>
+
+<h2 id='16-final-submission-package'>16. Final Submission Package</h2>
+
+<p>Recommended final package:</p>
+
+<pre><code class=' language-text'>ai-tutor-sdd/
+├── CLAUDE.md
+├── PROJECT_SPEC.md
+├── README.md
+├── ARCHITECTURE.md
+├── FINAL_REPORT.md
+├── TOKEN_USAGE.md
+├── results.md
+├── app.py
+├── requirements.txt
+├── src/
+├── tests/
+├── specs/
+├── exports/
+├── agent_usage/
+└── artifacts/</code></pre>
+
+<p>Each member must contribute:</p>
+
+<ul>
+<li>Own module spec</li>
+<li>Own code or documentation contribution</li>
+<li>Own verification output</li>
+<li>Own export log</li>
+<li>Own agent usage summary</li>
+<li>Own Git commits</li>
+</ul>
+
+<p>Member 10 should additionally contribute:</p>
+
+<ul>
+<li><code>artifacts/evaluation_dashboard.json</code></li>
+<li><code>artifacts/evaluation_summary.md</code></li>
+<li><code>artifacts/git_history_summary.md</code></li>
+<li>Evaluation harness tests</li>
+<li>Export/token/git completeness audit</li>
+</ul>
+
+<h2 id='17-what-not-to-do'>17. What Not To Do</h2>
+
+<p>Avoid:</p>
+<ul>
+<li>Trying to support all boards fully</li>
+<li>Claiming complete CBSE/ICSE/IGCSE coverage unless implemented</li>
+<li>Pasting full textbooks into Claude</li>
+<li>Fabricating token usage</li>
+<li>Fabricating evaluation metrics</li>
+<li>Letting one person create all files</li>
+<li>Having all members submit identical exports</li>
+<li>Making <code>SPEC.md</code> post-hoc by including achieved results</li>
+<li>Building a flashy UI without RAG/evaluation evidence</li>
+<li>Using vague prompts like “build the full project”</li>
+</ul>
+
+<hr>
+
+<h2 id='18-suggested-timeline'>18. Suggested Timeline</h2>
+
+<h3 id='day-1-sdd-setup'>Day 1 — SDD Setup</h3>
+
+<ul>
+<li>Project-level <code>CLAUDE.md</code></li>
+<li><code>PROJECT_SPEC.md</code></li>
+<li>Architecture</li>
+<li>Module ownership</li>
+<li>Git branches</li>
+<li>Shared skills</li>
+</ul>
+
+<h3 id='day-2-3-core-modules'>Day 2–3 — Core Modules</h3>
+
+<ul>
+<li>Syllabus ingestion</li>
+<li>RAG retrieval</li>
+<li>Question bank</li>
+<li>Paper generator</li>
+<li>Question tagging</li>
+</ul>
+
+<h3 id='day-4-5-intelligence-modules'>Day 4–5 — Intelligence Modules</h3>
+
+<ul>
+<li>Evaluator</li>
+<li>Weakness detection</li>
+<li>Remediation</li>
+<li>Tutor chatbot</li>
+</ul>
+
+<h3 id='day-6-integration-evaluation-harness'>Day 6 — Integration + Evaluation Harness</h3>
+
+<ul>
+<li>Streamlit/API integration</li>
+<li>End-to-end flow</li>
+<li>Tests</li>
+<li>Evaluation harness</li>
+<li>Trust &amp; Evaluation Dashboard</li>
+</ul>
+
+<h3 id='day-7-evidence-and-submission'>Day 7 — Evidence and Submission</h3>
+
+<ul>
+<li>Exports from all 10 members</li>
+<li>Token usage files</li>
+<li>Git log summary</li>
+<li>Evaluation summary</li>
+<li>Final report</li>
+<li>Demo screenshots</li>
+<li>Final zip</li>
+</ul>
+
+<h2 id='19-immediate-next-step'>19. Immediate Next Step</h2>
+
+<p>Do not start coding yet.</p>
+
+<p>Start with:</p>
+
+<ol>
+<li>Project-level <code>CLAUDE.md</code></li>
+<li><code>PROJECT_SPEC.md</code></li>
+<li>Team task allocation table for all 10 members</li>
+<li>Shared Claude Code workflow</li>
+<li>Git branch and commit policy</li>
+<li><code>MODULE_SPEC_EVALUATION_HARNESS.md</code> for the 10th member</li>
+</ol>
+
+<p>After that, each member should create a module-specific spec and start their own SDD workflow.</p>
+
+<p>The project should look like a coordinated 10-person engineering effort using agentic coding responsibly, not 10 people independently vibe-coding features.</p>
+
+<p>The 10th member should make the team stronger by proving that the system is grounded, tested, auditable, and aligned with the professor’s expectations.</p>
+
+    </article>
+  </main>
+</body>
+</html>
